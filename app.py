@@ -269,6 +269,72 @@ div.stButton {{
     z-index: -1;
     pointer-events: none;
 }}
+/* =========================
+   MOBILE RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 768px) {{
+
+h1 {{
+
+    font-size: 38px !important;
+
+    line-height: 1.1;
+
+    margin-top: 20px !important;
+
+    margin-bottom: 30px !important;
+
+}}
+
+
+.hero {{
+
+    position: relative;
+
+    top: 40px;
+
+    left: 15px;
+
+    right:15px;
+
+    max-width:90%;
+
+    padding:25px;
+
+}}
+
+
+div[data-testid="stHeading"] h2 {{
+
+    font-size:28px !important;
+
+}}
+
+
+.hero p {{
+
+    font-size:18px;
+
+}}
+
+
+.stButton button {{
+
+    padding:15px 40px;
+
+    font-size:18px;
+
+}}
+
+
+div.stButton {{
+
+    margin-top:120px;
+
+}}
+
+}}
 </style>
 """, unsafe_allow_html=True)
 

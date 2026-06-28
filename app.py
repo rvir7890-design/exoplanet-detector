@@ -403,7 +403,17 @@ if st.session_state.page == "analysis" and st.session_state.started:
     # =========================
 
     st.header("🛰️ Transit Detection")
-    st.caption("Upload Kepler or TESS light curves to detect planetary transits.")
+    st.markdown("""
+    <div style="
+        font-size: 20px;
+        font-weight: 600;
+        text-align: left;
+        color: #cfe8ff;
+        margin-bottom: 10px;
+">
+Upload Kepler or TESS light curve to detect planetary transits
+</div>
+""", unsafe_allow_html=True)
 
     transit_file = st.file_uploader(
         "Upload Light Curve (CSV/FITS)",
@@ -485,7 +495,21 @@ if st.session_state.page == "analysis" and st.session_state.started:
 
             shape_score = asymmetry + sharpness
 
-            st.success("Transit Analysis Complete")
+            st.markdown("""
+            <div style="
+                font-size: 26px;
+                font-weight: 900;
+                text-align: center;
+                padding: 14px;
+                border-radius: 15px;
+                background: rgba(0,255,200,0.08);
+                color: #00ffd5;
+                text-shadow: 0 0 12px #00ffd5;
+                margin-top: 10px;
+            ">
+            🛰️ TRANSIT ANALYSIS COMPLETE
+            </div>
+            """, unsafe_allow_html=True)
 
             # =========================
             # 2 × 2 METRIC GRID
@@ -598,32 +622,59 @@ if st.session_state.page == "analysis" and st.session_state.started:
 
             st.subheader("🪐 AI Detection Result")
 
+            def show_result_box(text, color, icon):
+                st.markdown(f"""
+                <div style="
+                    font-size: 28px;
+                    font-weight: 950;
+                    text-align: center;
+                    padding: 16px;
+                    border-radius: 16px;
+                    background: rgba(255,255,255,0.08);
+                    color: {color};
+                    text-shadow: 0 0 14px {color};
+                    box-shadow: 0 0 25px rgba(0,0,0,0.3);
+                    margin-top: 10px;
+                ">
+                {icon} {text}
+                </div>
+                """, unsafe_allow_html=True)
 
             if depth > 0.5 and confidence >= 80:
-
-                st.success("🪐 EXOPLANET CANDIDATE DETECTED")
-
+                show_result_box(
+                    "EXOPLANET CANDIDATE DETECTED",
+                    "#00ff88",
+                    "🪐"
+                )
                 result = "High Probability Transit"
 
 
             elif depth > 0.2 and shape_score < 0.03:
-
-                st.success("🪐 EXOPLANET CANDIDATE DETECTED")
-
+                show_result_box(
+                    "EXOPLANET CANDIDATE DETECTED",
+                    "#00ff88",
+                    "🪐"
+                )
                 result = "Planet-like Signal"
 
 
             elif shape_score >= 0.03:
 
-                st.warning("⚠️ SIGNAL UNCERTAIN")
+                show_result_box(
+                    "SIGNAL UNCERTAIN",
+                    "#ffcc00",
+                    "⚠️"
+                )
 
                 result = "Possible False Positive"
 
 
             else:
-
-                st.warning("⭐ NO STRONG PLANET SIGNAL")
-
+                show_result_box(
+                    "NO STRONG PLANET SIGNAL",
+                    "#ff4d4d",
+                    "⭐"
+                )
                 result = "Low Confidence"
 
 
@@ -651,7 +702,17 @@ if st.session_state.page == "analysis" and st.session_state.started:
 
     st.markdown("---")
     st.header("🌍 Habitability Index")
-    st.caption("Analyze planetary conditions and estimate habitability.")
+    st.markdown("""
+    <div style="
+        font-size: 20px;
+        font-weight: 600;
+        text-align: left;
+        color: #cfe8ff;
+        margin-bottom: 10px;
+    ">
+    Analyze planetary conditions and estimate habitability
+    </div>
+    """, unsafe_allow_html=True)
 
     habitability_file = st.file_uploader(
         "Upload Exoplanet Data (CSV/FITS)",
@@ -848,11 +909,30 @@ if st.session_state.page == "analysis" and st.session_state.started:
                     row3[3].empty()
 
                     if score >= 0.75:
-                        st.success("🟢 High Habitability Potential")
+                        label = "🟢 HIGH HABITABILITY POTENTIAL"
+                        color = "#00ff9d"
                     elif score >= 0.5:
-                        st.warning("🟡 Moderate Habitability")
+                        label = "🟡 MODERATE HABITABILITY"
+                        color = "#ffd166"
                     else:
-                        st.error("🔴 Low Habitability")
+                        label = "🔴 LOW HABITABILITY"
+                        color = "#ff4d4d"
+
+                    st.markdown(f"""
+                    <div style="
+                        font-size: 28px;
+                        font-weight: 900;
+                        text-align: center;
+                        padding: 15px;
+                        border-radius: 15px;
+                        margin-top: 30px;        
+                        background: rgba(255,255,255,0.08);
+                        color: {color};
+                        text-shadow: 0 0 10px {color};
+                    ">
+                    {label}
+                    </div>
+                    """, unsafe_allow_html=True)
 
                     st.markdown("---")
 
